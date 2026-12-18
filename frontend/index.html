@@ -17,11 +17,55 @@
     </div>
   </header>
   <main class="wrap">
-    <h2>Room management</h2>
+    <nav aria-label="Management">
+      <a id="roomsLink" href="/">Rooms</a>
+      <a id="customersLink" href="/?module=customers">Customers</a>
+      <a id="bookingsLink" href="/?module=bookings">Bookings</a>
+    </nav>
+    <h2 id="heading">Room management</h2>
     <div class="layout">
       <section>
         <h3 id="formTitle">Add room</h3>
         <form id="editor">
+          <div class="actions">
+            <button type="button" id="cancel" hidden>Cancel</button>
+            <button class="primary" id="save">＋ Add room</button>
+          </div>
+          <div id="feedback" role="status"></div>
+        </form>
+      </section>
+      <section>
+        <div class="bar">
+          <h3><span id="listTitle">Rooms</span> <span id="count"></span></h3>
+          <select id="filter" aria-label="Filter by status">
+            <option value="">All statuses</option><option>Available</option><option>Maintenance</option>
+          </select>
+        </div>
+        <div id="records" aria-live="polite">Loading rooms…</div>
+      </section>
+    </div>
+  </main>
+  <template id="bookingFields">
+    <label>Customer<select name="customerId" required><option value="">Select customer</option></select></label>
+    <label>Room<select name="roomId" required><option value="">Select room</option></select></label>
+    <label>Check-in date<input name="checkInDate" type="date" required></label>
+    <label>Check-out date<input name="checkOutDate" type="date" required></label>
+    <label>Number of guests<input name="numberOfGuests" type="number" min="1" value="1" required></label>
+    <output id="quote" aria-live="polite"></output>
+  </template>
+  <template id="bookingEmpty">
+    <div class="empty">
+      <svg viewBox="0 0 160 112" aria-hidden="true">
+        <circle cx="80" cy="56" r="54" fill="#f6f2e8" stroke="none"/>
+        <rect x="38" y="24" width="84" height="70" rx="8"/>
+        <path d="M38 44h84M58 16v16m44-16v16"/>
+        <path stroke="#bc8837" stroke-width="4" d="M65 67l10 10 21-21"/>
+      </svg>
+      <h3>No bookings found</h3>
+      <p>Select a customer, room and dates to create a booking.</p>
+    </div>
+  </template>
+  <template id="roomFields">
           <label>Room number<input name="roomNumber" required placeholder="e.g. 101" pattern=".*\S.*"></label>
           <fieldset>
             <legend>Room type</legend>
@@ -37,25 +81,31 @@
           </div>
           <label>Amenities<input name="amenities" placeholder="Wi-Fi, AC, TV"><small>Separate amenities with commas.</small></label>
           <label>Status<select name="status"><option>Available</option><option>Maintenance</option></select></label>
-          <div class="actions">
-            <button type="button" id="cancel" hidden>Cancel</button>
-            <button class="primary" id="save">＋ Add room</button>
-          </div>
-          <div id="feedback" role="status"></div>
-        </form>
-      </section>
-      <section>
-        <div class="bar">
-          <h3>Rooms <span id="count"></span></h3>
-          <select id="filter" aria-label="Filter by status">
-            <option value="">All statuses</option><option>Available</option><option>Maintenance</option>
-          </select>
-        </div>
-        <div id="rooms" aria-live="polite">Loading rooms…</div>
-      </section>
+  </template>
+  <template id="customerFields">
+    <label>Full name<input name="customerName" autocomplete="name" required placeholder="Customer’s full name"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel" required placeholder="Contact number"></label>
+    <label>Address<textarea name="address" autocomplete="street-address" required rows="2" placeholder="Street, city and postcode"></textarea></label>
+    <label>ID proof type<select name="idProofType" required>
+      <option value="">Select ID proof</option>
+      <option>Aadhaar</option><option>Passport</option><option>Driving Licence</option>
+    </select></label>
+  </template>
+  <template id="customerEmpty">
+    <div class="empty">
+      <svg viewBox="0 0 160 112" aria-hidden="true">
+        <circle cx="80" cy="56" r="54" fill="#f6f2e8" stroke="none"/>
+        <rect x="25" y="23" width="110" height="66" rx="7"/>
+        <circle cx="56" cy="46" r="10"/>
+        <path d="M37 74a19 14 0 0 1 38 0Z"/>
+        <path stroke="#bc8837" d="M87 43h32M87 56h32M87 69h19"/>
+      </svg>
+      <h3>No customers yet</h3>
+      <p>Register your first customer using the form.</p>
     </div>
-  </main>
-  <template id="empty">
+  </template>
+  <template id="roomEmpty">
     <div class="empty">
       <svg viewBox="0 0 160 112" aria-hidden="true">
         <circle cx="80" cy="56" r="54" fill="#f6f2e8" stroke="none"/>
