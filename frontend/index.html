@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel Room Booking Management System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M3 43h42M7 43V17h9m16 0h9v26M16 43V9l8-5 8 5v34M21 43V33h6v10M24 13v3m0 5v3m-13-1v3m0 5v3m26-11v3m0 5v3"/>
+      </svg>
+      <h1>Hotel Room Booking Management System</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <h2>Room management</h2>
+    <div class="layout">
+      <section>
+        <h3 id="formTitle">Add room</h3>
+        <form id="editor">
+          <label>Room number<input name="roomNumber" required placeholder="e.g. 101" pattern=".*\S.*"></label>
+          <fieldset>
+            <legend>Room type</legend>
+            <div class="types">
+              <label><input type="radio" name="roomType" value="Single" checked>Single</label>
+              <label><input type="radio" name="roomType" value="Double">Double</label>
+              <label><input type="radio" name="roomType" value="Deluxe">Deluxe</label>
+            </div>
+          </fieldset>
+          <div class="pair">
+            <label>Price per night (₹)<input name="pricePerNight" type="number" required min="0" step="0.01" placeholder="2500"></label>
+            <label>Max guests<input name="capacity" type="number" required min="1" placeholder="2"></label>
+          </div>
+          <label>Amenities<input name="amenities" placeholder="Wi-Fi, AC, TV"><small>Separate amenities with commas.</small></label>
+          <label>Status<select name="status"><option>Available</option><option>Maintenance</option></select></label>
+          <div class="actions">
+            <button type="button" id="cancel" hidden>Cancel</button>
+            <button class="primary" id="save">＋ Add room</button>
+          </div>
+          <div id="feedback" role="status"></div>
+        </form>
+      </section>
+      <section>
+        <div class="bar">
+          <h3>Rooms <span id="count"></span></h3>
+          <select id="filter" aria-label="Filter by status">
+            <option value="">All statuses</option><option>Available</option><option>Maintenance</option>
+          </select>
+        </div>
+        <div id="rooms" aria-live="polite">Loading rooms…</div>
+      </section>
+    </div>
+  </main>
+  <template id="empty">
+    <div class="empty">
+      <svg viewBox="0 0 160 112" aria-hidden="true">
+        <circle cx="80" cy="56" r="54" fill="#f6f2e8" stroke="none"/>
+        <path d="M10 91h140M31 78V34q0-6 6-6h86q6 0 6 6v44M26 84v-9q0-6 6-6h96q6 0 6 6v9H26Zm5 0v7m98-7v7M31 69l9-13h80l9 13M45 56v-9q0-5 5-5h20q5 0 5 5v9m10 0v-9q0-5 5-5h20q5 0 5 5v9"/>
+        <path stroke="#bc8837" d="M22 14v14m-7-7h14m109 15v12m-6-6h12M80 8v8m-4-4h8"/>
+      </svg>
+      <h3>No rooms yet</h3>
+      <p>Add your first room using the form.</p>
+    </div>
+  </template>
+</body>
+</html>
